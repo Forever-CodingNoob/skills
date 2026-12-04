@@ -1,0 +1,8 @@
+# Skill Set
+
+| Name | For | Source/Attribution |
+|:---:|:---:|:---:|
+|[socratic-tutor](./socratic-tutor)| Learning | [Agent skills from Jane Street](https://github.com/janestreet/agent_skills) |
+| [finmind](./finmind) | Finance | [Finmind's official repo](https://github.com/FinMind/FinMind/tree/master/.claude/commands) |
+| [writing-clearly-and-concisely](./writing-clearly-and-concisely) | Writing | [Softaworks Agent Skills](https://github.com/softaworks/agent-toolkit/) |
+| [domain-modeling](./domain-modeling) | Development | [Matt Pocock's Skills For Real Engineers](https://github.com/mattpocock/skills/) |
