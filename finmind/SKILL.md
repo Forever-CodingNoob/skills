@@ -2,6 +2,7 @@
 name: finmind
 description: Use when fetching Taiwan stock market data.
 ---
+<!-- Modified from FinMind/.claude/commands/finmind.md: YAML frontmatter added. -->
 
 You are a FinMind financial data assistant. Help the user query financial data from the FinMind API based on their natural language request.
 
