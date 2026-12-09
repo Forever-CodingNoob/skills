@@ -1,0 +1,180 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+% No animation: run `make HANDOUT=1`. It writes \PassOptionsToClass{handout}{beamer} into main.tex.
+\documentclass[aspectratio=169,xcolor={dvipsnames,svgnames}]{beamer}
+\setbeamercovered{%
+  still covered={\opaqueness<1->{15}},
+  again covered={\opaqueness<1->{100}}
+}
+\usetheme{SimpleDarkBlue}
+
+
+%\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{soul}
+\usepackage{cryptocode}
+\usepackage{varwidth}
+\usepackage{amsmath, amsfonts, mathtools, amsthm, amssymb}
+\usepackage{thmtools}
+\usepackage{ebproof}
+\usepackage{stmaryrd}
+\usepackage{simplebnf}
+\usepackage{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.gates.logic.US,shapes.gates.logic.IEC,calc,positioning,math}
+\usepackage{listings}
+\lstset{
+    basicstyle = \ttfamily,
+    columns = flexible,
+    language=C,
+    keepspaces=true,
+    numbers=left,
+    stepnumber=1,
+    showstringspaces=false,
+    tabsize=1,
+    breaklines=true,
+    breakatwhitespace=false
+}
+\usepackage{graphicx} % Allows including images
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % ragged-right paragraph column
+\usepackage{url}
+\usepackage{simplebnf}
+%\usepackage[dvipsnames,svgnames]{xcolor} % beamer loads xcolor with these options (see \documentclass)
+\newcommand{\highlight}[2]{\colorbox{#1}{$\displaystyle #2$}}
+\usepackage{xparse}
+
+% CJK support. With no CJK font set, a Unicode long dash is lost: write `---` in the slides.
+% For CJK text, uncomment the \setCJKmainfont line below.
+\usepackage[UTF8, heading = false, scheme = plain]{ctex}
+\usepackage{xeCJK}
+%\setCJKmainfont[AutoFakeSlant=.1]{Noto Sans CJK TC}
+
+
+\graphicspath{ {img/} }
+
+
+% math
+\newcommand{\gt}{>}
+\newcommand{\lt}{<}
+\newcommand{\equals}{=}
+\newcommand{\tto}{\mathbin{\Rightarrow}}
+\newcommand\tildee{\raise.17ex\hbox{$\scriptstyle\sim$}}
+\newcommand\N{\ensuremath{\mathbb{N}}}
+\newcommand\R{\ensuremath{\mathbb{R}}}
+\newcommand\Z{\ensuremath{\mathbb{Z}}}
+\renewcommand\O{\ensuremath{\emptyset}}
+\newcommand\Q{\ensuremath{\mathbb{Q}}}
+\newcommand\C{\ensuremath{\mathbb{C}}}
+\DeclareMathOperator{\sgn}{sgn}
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+\let\svlim\lim\def\lim{\svlim\limits}
+% \let\implies\Rightarrow
+% \let\impliedby\Leftarrow
+% \let\iff\Leftrightarrow
+\let\epsilon\varepsilon
+\newcommand{\entails}{\vdash}
+\newcommand{\xdownarrow}[1]{%
+  {\left\downarrow\vbox to #1{}\right.\kern-\nulldelimiterspace}
+}
+
+
+\newcounter{saveenumi}
+\newcommand{\seti}{\setcounter{saveenumi}{\value{enumi}}}
+\newcommand{\conti}{\setcounter{enumi}{\value{saveenumi}}}
+
+\resetcounteronoverlays{saveenumi}
+
+% animated code and execution trees
+% one code line, highlighted on the given overlays: \cl<2-3>{x = 1;}
+% no highlight in handout mode, where every overlay spec counts as true
+\newcommand<>{\cl}[1]{\mode<handout>{\colorbox{white}{\strut\texttt{#1}}}\mode<beamer>{\alt#2{\colorbox{NSLabCyan!35}{\strut\texttt{#1}}}{\colorbox{white}{\strut\texttt{#1}}}}}
+% green mark for a satisfiable path predicate
+\newcommand{\sat}{\textcolor{ForestGreen!60!black}{\scriptsize\textsf{SAT}}}
+% framed note box in the lab color
+\newcommand{\notebox}[1]{{\setlength{\fboxsep}{4pt}\fcolorbox{NSLabCyan}{NSLabCyan!8}{#1}}}
+\tikzstyle{textbox}=[anchor=west, text width=\linewidth]
+\tikzset{
+    st/.style={draw, rounded corners, inner sep=3pt, font=\small, align=center},
+    ok/.style={st, draw=ForestGreen, text=ForestGreen!60!black},
+    bad/.style={st, draw=red, text=red!80!black},
+    tr/.style={st, dashed, draw=red},
+    edge/.style={-{Stealth}, thick},
+    tedge/.style={edge, dashed, red},
+    blk/.style={draw, minimum size=6.5mm, inner sep=1pt, font=\small\ttfamily},
+    blkt/.style={blk, dashed, draw=red, text=red!80!black},
+    sedge/.style={edge, violet},
+    blks/.style={blk, draw=violet, text=violet!80!black},
+    cond/.style={draw, circle, thick, inner sep=1pt, minimum size=7mm, font=\small\ttfamily},
+    lbl/.style={font=\footnotesize, text=blue},
+    % CFG nodes in the style of VC papers: assume = white, assert = gray
+    asm/.style={draw, minimum width=9mm, minimum height=5.5mm, inner sep=2pt, font=\small},
+    asr/.style={asm, fill=gray!30},
+    off/.style={asm, fill=white, dashed, text=gray},
+    gone/.style={opacity=0.12},
+    fpath/.style={-{Stealth}, very thick, red}
+}
+
+
+
+% Make Beamer theorems render inside one mdframed (no double frame)
+\usepackage[framemethod=tikz]{mdframed}
+
+\declaretheorem[name=Proposition]{prop}
+\declaretheorem[style=thmproofbox, name=Proof]{replacementproof}
+\renewenvironment{proof}[1][\proofname]{\vspace{-10pt}\begin{replacementproof}}{\end{replacementproof}}
+
+\BeforeBeginEnvironment{theorem}{
+\setbeamertemplate{theorem begin}{%
+  \begin{mdframed}[linewidth=2pt,rightline=false,topline=false,bottomline=false,
+                   linecolor=RawSienna,backgroundcolor=RawSienna!5]%
+  \normalfont{\sffamily\color{RawSienna!70!black}{\bfseries\inserttheoremname\;\inserttheoremnumber}\ifx\inserttheoremaddition\empty\else\ (\inserttheoremaddition)\fi}\\\normalfont
+}
+\setbeamertemplate{theorem end}{\end{mdframed}}
+}
+
+
+\BeforeBeginEnvironment{definition}{
+\setbeamertemplate{theorem begin}{%
+  \begin{mdframed}[linewidth=2pt,rightline=false,topline=false,bottomline=false,
+                   linecolor=ForestGreen,backgroundcolor=ForestGreen!5]%
+  \normalfont{\sffamily\color{ForestGreen!70!black}{\bfseries\inserttheoremname\;\inserttheoremnumber}\ifx\inserttheoremaddition\empty\else\ (\inserttheoremaddition)\fi}\\\normalfont
+}
+\setbeamertemplate{theorem end}{\end{mdframed}}
+}
+
+
+\BeforeBeginEnvironment{lemma}{
+\setbeamertemplate{theorem begin}{%
+  \begin{mdframed}[linewidth=2pt,rightline=false,topline=false,bottomline=false,
+                   linecolor=RawSienna,backgroundcolor=RawSienna!5]%
+  \normalfont{\sffamily\color{RawSienna!70!black}{\bfseries\inserttheoremname\;\inserttheoremnumber}\ifx\inserttheoremaddition\empty\else\ (\inserttheoremaddition)\fi}\\\normalfont
+}
+\setbeamertemplate{theorem end}{\end{mdframed}}
+}
+
+\BeforeBeginEnvironment{prop}{
+\setbeamertemplate{theorem begin}{%
+  \begin{mdframed}[linewidth=2pt,rightline=false,topline=false,bottomline=false,
+                   linecolor=RawSienna,backgroundcolor=RawSienna!5]%
+  \normalfont{\sffamily\color{RawSienna!70!black}{\bfseries\inserttheoremname\;\inserttheoremnumber}\ifx\inserttheoremaddition\empty\else\ (\inserttheoremaddition)\fi}\\\normalfont
+}
+\setbeamertemplate{theorem end}{\end{mdframed}}
+}
+
+\BeforeBeginEnvironment{replacementproof}{
+\setbeamertemplate{theorem begin}{%
+  \begin{mdframed}[linewidth=2pt,rightline=false,topline=false,bottomline=false,
+                   linecolor=RawSienna,backgroundcolor=RawSienna!1]%
+  \normalfont{\sffamily\color{RawSienna!70!black}{\bfseries\inserttheoremname.}\ifx\inserttheoremaddition\empty\else\ (\inserttheoremaddition)\fi}\\\normalfont
+}
+\setbeamertemplate{theorem end}{\end{mdframed}}
+}
+
+
+

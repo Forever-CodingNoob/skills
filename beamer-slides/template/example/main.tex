@@ -1,0 +1,91 @@
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Paper Title --- Subtitle}
+
+\author{forvkusa}
+
+\institute
+{
+    115-1 Group Meeting
+}
+\date{\today}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{An Animated List \cite{example}}
+    \begin{itemize}
+        \item First point.
+        \pause
+        \medskip
+        \item Second point, with an \alert{important} word.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Animated Code and Diagram}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.4\textwidth}
+        \small
+        \begin{tabular}{@{}r@{\ }l@{}}
+            \textcolor{gray}{1} & \cl<1>{int f(int x) \{} \\
+            \textcolor{gray}{2} & \cl<2>{~~if (x > 0)} \\
+            \textcolor{gray}{3} & \cl<3>{~~~~return 1;} \\
+            \textcolor{gray}{4} & \cl<0>{\}} \\
+        \end{tabular}
+
+        \column{0.58\textwidth}
+        \centering
+        \begin{tikzpicture}[node distance=8mm and 4mm]
+            \node[st] (n0) {$x \mapsto \alpha$};
+            \visible<2->{
+                \node[cond, below=of n0] (c) {c};
+                \draw[edge] (n0) -- (c);
+            }
+            \visible<3->{
+                \node[ok, below left=of c] (t) {return 1};
+                \node[st, below right=of c] (e) {return};
+                \draw[edge] (c) -- node[lbl, left] {$\alpha > 0$} (t);
+                \draw[tedge] (c) -- node[lbl, right, text=red!80!black] {$\alpha \le 0$} (e);
+            }
+        \end{tikzpicture}
+    \end{columns}
+
+    \medskip
+    \centering
+    \visible<3->{\notebox{The one rule that the audience must remember.}}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{enumerate}
+        \item First conclusion.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+    \footnotesize
+    \bibliographystyle{acm}
+    \bibliography{\deck/reference}
+\end{frame}
+
+\begin{frame}
+    \Huge{\centerline{\textbf{Q \& A}}}
+\end{frame}
+
+\end{document}

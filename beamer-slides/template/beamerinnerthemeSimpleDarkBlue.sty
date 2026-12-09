@@ -1,0 +1,97 @@
+%--------------------------------------
+%  Inner Theme Settings
+%--------------------------------------
+
+\mode<presentation>
+
+\pgfdeclareverticalshading[lower.bg,upper.bg]{bmb@transition}{200cm}{%
+color(0pt)=(lower.bg); color(2pt)=(lower.bg); color(4pt)=(lower.bg)}
+
+\setbeamersize{text margin left=2em,text margin right=2em}
+
+\setbeamertemplate{frametitle}[default][center]
+
+\RequirePackage{tikz}
+\setbeamertemplate{background}{
+  \begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+  \fill[color=NSLabCyan] (0,0) rectangle(\the\paperwidth,0.6);
+  \node[inner sep=0pt] at (1,0.3)
+    {\includegraphics[height=0.5cm]{./nslab-logo-white.png}};
+  \ifnum\thepage>1\relax%
+  \node[inner sep=0pt] at (\the\paperwidth-0.5cm,0.3) {\textcolor{white}{\insertframenumber}};
+  \fi
+  \end{tikzpicture}
+}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{enumerate subitem}[circle]
+\setbeamercolor{enumerate item}{fg=NSLabCyan!90!black}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamercolor{itemize item}{fg=NSLabCyan!90!black}
+
+% table of contents (overview) settings
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}{%
+    \leavevmode
+    \leftskip=3.2em
+    \rlap{\hskip-2em\inserttocsectionnumber.\inserttocsubsectionnumber}
+    \inserttocsubsection\par
+}
+
+% title page customization
+\setbeamertemplate{title page}{%
+    \vspace{6em}
+    \begingroup
+    \centering
+    % ------------------------
+    \begin{beamercolorbox}[sep=10pt,center,shadow=true,rounded=true]{title}
+        \usebeamerfont{title}\inserttitle\par%
+        \ifx\insertsubtitle\@empty%
+        \else%
+        \vskip0.25em%
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+        \fi%
+    \end{beamercolorbox}%
+    \vskip0.5em\par
+    % ------------------------
+    \begin{beamercolorbox}[sep=8pt,center]{author}
+        \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+    \vskip-1em
+    % ------------------------
+    \begin{beamercolorbox}[sep=8pt,center]{institute}
+        \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+    % ------------------------
+    \begin{beamercolorbox}[sep=8pt,center]{date}
+        \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}\vskip0.5em
+    % ------------------------
+    {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+    \endgroup
+    \vfill
+}
+
+% section title page
+\AtBeginSection[]{
+  \begin{frame}
+  \vfill
+  \centering
+  \usebeamerfont{title}\LARGE\insertsectionhead\par%
+  \vfill
+  \end{frame}
+}
+
+% [allowframebreaks]
+\setbeamertemplate{frametitle continuation}{%
+    \usebeamerfont{frametitle}
+    (\romannumeral \insertcontinuationcount)
+}
+
+\mode<all>

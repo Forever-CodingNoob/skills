@@ -10,25 +10,31 @@ The user builds Beamer decks with **XeLaTeX through `tectonic`, driven by a `Mak
 ## Build (devops)
 
 - **Engine:** XeLaTeX. The user likes both `tectonic` and `xelatex`, always behind the `Makefile`. `tectonic` is the default, because it downloads packages itself and runs BibTeX and the reruns. Use `ENGINE=xelatex` where `tectonic` is missing.
-- **Layout:** one root directory holds the shared `preamble.tex`, the theme `.sty` files, the logo, a generated `main.tex`, and the `Makefile`. Each deck is a subdirectory `<project>/` with `main.tex`, `reference.bib`, and `img/`. Paths in a deck are relative to the root, for example `<project>/img/x.png`.
-- **Makefile:** copy `Makefile` from this skill into the root. Commands:
-  - `make <project>`: write `main.tex` to include that deck, then build `main.pdf`.
+- **Layout:** one root directory holds the shared `preamble.tex`, the theme `.sty` files, the logo, a generated `main.tex`, and the `Makefile`. Each deck is a subdirectory `<deck>/` with `main.tex`, `reference.bib`, and `img/`. Paths in a deck are relative to the root, for example `<deck>/img/x.png`. The user's own root is `~/meeting/`.
+- **New root:** copy `template/` from this skill: `cp -r <skill-dir>/template <root>`. It has the NSLab theme, `preamble.tex`, the `Makefile`, and an `example/` deck that builds.
+- **Makefile commands:**
+  - `make new NAME=<deck>`: start a deck as a copy of `example/`.
+  - `make <deck>`: write `main.tex` to include that deck, then build `main.pdf`.
   - `make`: rebuild the deck that `main.tex` includes now.
   - `HANDOUT=1`: build without animation (`\PassOptionsToClass{handout}{beamer}`), one page per frame.
   - `ENGINE=xelatex`: build with `xelatex`, `bibtex`, `xelatex`, `xelatex` in place of `tectonic`.
   - `make list`, `make clean`.
+- **`\deck`:** the generated `main.tex` defines `\deck` as the deck directory. Use `\bibliography{\deck/reference}`, so a copied deck needs no path edit.
+- **Older roots:** `make new`, `ENGINE`, and `\deck` exist only in `template/Makefile`. An older root (for example `~/meeting/`) can have an older Makefile. Check first with `rg -q 'deck' Makefile`. If the check fails, do not use these three features, and ask the user if you can replace the root `Makefile` with `template/Makefile`. The template Makefile keeps all the old commands, and no deck in `~/meeting/` defines `\deck`. `make new` also needs an `example/` deck in the root: if it is missing, copy `template/example/` into the root as well.
 - **Compile after every edit**, in the same turn, so `main.pdf` next to the sources is always current. Never build into a hidden directory the user cannot see.
 - **Check the build output** for errors and `Overfull` warnings. Render pages with `pdftoppm` and look at them **only** when there is an `Overfull` warning on the edited frame, a new complex diagram, or a visual bug that the user reports. Otherwise do not render: the user wants speed.
-- **Handout mode must also work.** Beamer treats every overlay spec as true in handout mode, so step alternatives stack. Give every non-final alternative `| handout:0`, for example `\only<1| handout:0>{...}`. The `\cl` macro in `preamble-snippet.tex` already drops its highlight in handout mode. After you add step alternatives, build with `HANDOUT=1` once and look at that frame.
+- **Page tools:** `pdftoppm` and `pdfinfo` come from poppler (`poppler-utils`). If they are missing, tell the user that you cannot check the pages, and do not report a visual check. The user decides if poppler is installed.
+- **Handout mode must also work.** Beamer treats every overlay spec as true in handout mode, so step alternatives stack. Give every non-final alternative `| handout:0`, for example `\only<1| handout:0>{...}`. The `\cl` macro already drops its highlight in handout mode. After you add step alternatives, build with `HANDOUT=1` once and look at that frame.
 
 ## Template and shared files
 
-- Theme: SimpleDarkBlue with the lab color `NSLabCyan` and logo, 16:9 (`aspectratio=169`).
+- Theme: SimpleDarkBlue (CTAN `beamertheme-simpledarkblue`, Unlicense) modified for NSLab: lab color `NSLabCyan`, white NSLab logo in a cyan footer bar, 16:9 (`aspectratio=169`). The files are in `template/`.
 - Covered items fade: `\setbeamercovered{still covered={\opaqueness<1->{15}}, again covered={\opaqueness<1->{100}}}`.
 - The number at the bottom right is the **frame number** (`\insertframenumber`), so it stays the same through one animated slide.
 - Put xcolor options in the class line (`xcolor={dvipsnames,svgnames}`), not in a second `\usepackage{xcolor}`, which clashes.
 - **Reusable macros and TikZ styles go into `preamble.tex`**, not into a deck. `preamble.tex` and the theme are shared by all decks: before you add a name, check with `rg` that no other deck uses it. Ask before other changes to shared files.
-- Start from `preamble-snippet.tex` in this skill for the code-highlight macro, the note box, and the diagram styles.
+- `template/preamble.tex` already has the code-highlight macro `\cl<n>{...}`, the note box `\notebox{...}`, the mark `\sat`, the theorem and definition boxes, and the TikZ styles: `st`, `ok`, `bad`, `tr` (boxes), `edge`, `tedge`, `sedge` (regular, transient, merged arrows), `blk`, `blkt`, `blks` (code blocks), `cond` (branch condition node), `lbl` (edge label), `asm`, `asr`, `off`, `gone`, `fpath` (CFG nodes).
+- CJK: `ctex` and `xeCJK` are loaded with the CJK font line commented out. Uncomment it for CJK text.
 
 ## Deck structure
 
