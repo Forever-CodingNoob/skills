@@ -44,18 +44,6 @@ Sentence fragments for emphasis read as manufactured profundity.
 
 **Instead:** Complete sentences. Trust content over presentation.
 
-## Rhetorical Setups
-
-These announce insight rather than deliver it.
-
-| Pattern | Problem |
-|---------|---------|
-| "What if [reframe]?" | Socratic posturing |
-| "Here's what I mean:" | Redundant preview |
-| "Think about it:" | Condescending prompt |
-| "And that's okay." | Unnecessary permission |
-
-**Instead:** Make the point. Let readers draw conclusions.
 
 ## Formulaic Constructions
 
