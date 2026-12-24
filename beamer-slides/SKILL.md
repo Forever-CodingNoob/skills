@@ -62,6 +62,10 @@ Title page, Outline (`\tableofcontents`), then `\section{...}` parts (each gets 
 ## Working with the user
 
 - Write only the slides the user asks for, in the order they ask.
-- The session agent edits the slides directly. No subagents.
+- The session agent edits the slides directly. Subagents never edit slides. The only subagent is the reader below.
+- **Read-through by a subagent:** after you add or reword slides, and before you reply, render every page of `main.pdf` to an image with `pdftoppm`, and dispatch one new subagent to read the deck from the first slide to the last. Do this once for each request, not after each edit. Use the normal build, because the handout build drops the text of the animation steps.
+  - **Brief:** give it only the folder with the images, the note that consecutive images with the same slide number are the steps of one slide, one sentence about the audience, and this task: "Read the slides in order, as a listener in the talk. Open nothing else. Report at most 10 points, the worst first. A point is a term, symbol, or reason that the listener needs and that neither this slide nor an earlier one explains, or two slides that contradict each other. Quote the text and give the slide number. Leave out what the speaker can say in one sentence." Do not describe the project or your changes: a reader who knows them fills the gaps from memory, as you do.
+  - **Fixes:** check each point against its source first. Then reword it in plain words, replace text, or move a slide. Do not add explanation sentences. In your reply, list the points that the user must explain in the talk.
+  - **No subagent tool:** tell the user that nobody did the read-through.
 - Reply briefly: what changed, the step list of a new slide, and the decisions the user can reverse. Do not restate unchanged content.
 - When the user reports a fault, fix the root cause on every slide that shares it (for example the same tree on the "Explicit" and "Haunted" slides).
